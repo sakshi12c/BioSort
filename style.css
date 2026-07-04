@@ -202,8 +202,13 @@ button.secondary {
   color: var(--forest);
 }
 
-.upload-pill + input[type='file'] {
-  display: none;
+#imageInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .status {
