@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BioSort helps identify waste items and suggests the right bin." />
+    <title>BioSort</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Waste segregation assistant</p>
+          <h1>BioSort</h1>
+          <p class="lead">
+            Snap or upload a photo of an item and get a quick, friendly guide to what
+            it is and where it belongs.
+          </p>
+
+          <div class="hero-actions">
+            <label class="upload-pill" for="imageInput">Take / upload photo</label>
+            <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">🌙 Dark mode</button>
+            <input id="imageInput" type="file" accept="image/*" capture="environment" />
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-label">Green streak</span>
+              <strong id="streakValue">0 days</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Weekly report</span>
+              <strong id="reportSummary">Ready</strong>
+            </div>
+          </div>
+
+          <p id="statusMessage" class="status" role="status">Loading recognition model…</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="viewfinder">
+            <span class="corner top-left"></span>
+            <span class="corner top-right"></span>
+            <span class="corner bottom-left"></span>
+            <span class="corner bottom-right"></span>
+            <div class="viewfinder-glow"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="feature-strip" aria-label="How BioSort works">
+        <article>
+          <strong>1. Snap</strong>
+          <p>Use your camera or upload a photo instantly.</p>
+        </article>
+        <article>
+          <strong>2. Learn</strong>
+          <p>BioSort identifies the item and suggests the right bin.</p>
+        </article>
+        <article>
+          <strong>3. Share</strong>
+          <p>Hear the result in English and save corrections for future scans.</p>
+        </article>
+      </section>
+
+      <section class="card insight-card" aria-labelledby="insightHeading">
+        <div class="card-heading">
+          <h2 id="insightHeading">Your eco habits</h2>
+          <span id="streakBadge" class="mini-pill">First steps</span>
+        </div>
+        <div class="insight-grid">
+          <div class="insight-item">
+            <p class="section-label">Green streak</p>
+            <p id="streakDetail" class="stat-number">Scan a few items to build momentum.</p>
+          </div>
+          <div class="insight-item">
+            <p class="section-label">Weekly report</p>
+            <p class="stat-number">Download a simple summary of your household habits.</p>
+            <button id="downloadReportBtn" type="button" class="secondary">Download summary</button>
+          </div>
+        </div>
+      </section>
+
+      <main class="content-grid">
+        <section class="card preview-card" aria-labelledby="previewHeading">
+          <div class="card-heading">
+            <h2 id="previewHeading">Scan preview</h2>
+            <span class="mini-pill">Live photo</span>
+          </div>
+          <div id="previewArea" class="preview-area">
+            <span>Your photo will appear here.</span>
+          </div>
+          <img id="previewImage" alt="Uploaded waste item" hidden />
+        </section>
+
+        <section class="card analysis-card" aria-labelledby="resultHeading">
+          <div class="card-heading">
+            <h2 id="resultHeading">What BioSort says</h2>
+            <span id="confidencePill" class="mini-pill subtle">Waiting</span>
+          </div>
+
+          <div class="result-stack">
+            <div class="result-block">
+              <p class="section-label">Likely item</p>
+              <p id="itemLabel" class="result-value">Waiting for an image…</p>
+            </div>
+
+            <div class="result-block">
+              <p class="section-label">Category</p>
+              <div id="categoryBadge" class="category-badge">—</div>
+            </div>
+
+            <div class="result-block">
+              <p class="section-label">Bin recommendation</p>
+              <div id="binRecommendation" class="bin-card"></div>
+            </div>
+
+            <div class="result-block">
+              <p class="section-label">Decomposition timeline</p>
+              <div id="decompositionTimeline" class="timeline-card"></div>
+            </div>
+
+            <div class="result-block">
+              <p class="section-label">Why</p>
+              <p id="reasonText" class="reason-text">
+                Upload an image to begin the check.
+              </p>
+              <p id="compostTip" class="compost-tip" aria-live="polite"></p>
+            </div>
+
+            <div class="speech-block">
+              <label class="section-label">Voice output</label>
+              <div class="speech-controls">
+                <button id="speakButton" type="button">Speak result</button>
+                <button id="stopVoiceButton" type="button" class="secondary">Stop</button>
+              </div>
+              <p id="voiceFallback" class="voice-note" aria-live="polite"></p>
+            </div>
+
+            <div class="correction-block">
+              <h3>Not right? Correct it</h3>
+              <label class="section-label" for="correctionSelect">Choose the right category</label>
+              <select id="correctionSelect">
+                <option value="biodegradable">Biodegradable</option>
+                <option value="recyclable">Non-biodegradable / recyclable</option>
+                <option value="hazardous">Hazardous</option>
+              </select>
+              <button id="saveCorrectionBtn" type="button">Save correction</button>
+              <p id="correctionMessage" class="voice-note" aria-live="polite"></p>
+            </div>
+
+            <div id="decisionTree" class="decision-tree" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@1.0.0/dist/mobilenet.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
